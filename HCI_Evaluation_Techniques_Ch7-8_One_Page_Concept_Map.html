@@ -469,6 +469,37 @@ body{font-family:"Times New Roman",Times,serif}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
 
+
+/* Final Canva alignment: expert and user branches connect from the central root. */
+.page-expert .branch-grid:before,
+.page-expert .branch-grid:after,
+.page-user .user-columns:before,
+.page-user .user-columns:after{
+  display:none;
+}
+.page-expert .root-node:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:50%;
+  left:-67px;
+  right:-67px;
+  height:3px;
+  background:#94a3b8;
+  transform:translateY(-50%);
+}
+.page-user .root-node:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:50%;
+  left:-62px;
+  right:-62px;
+  height:3px;
+  background:#94a3b8;
+  transform:translateY(-50%);
+}
+
 </style>
 </head>
 <body>
