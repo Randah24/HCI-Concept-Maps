@@ -178,6 +178,297 @@ body{margin:0;color:var(--ink);font-family:"Times New Roman",Times,serif;backgro
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
 
+
+/* Canva-reference layout pass: visual styling and page distribution only. */
+:root{
+  --paper:#ffffff; --ink:#1e293b; --muted:#62748e; --navy:#1e1b4b;
+  --teal:#0c4a6e; --teal-soft:#e0e7ff; --coral:#92400e; --coral-soft:#fee2e2;
+  --gold:#4338ca; --line:#cbd5e1; --card:#ffffff; --shadow:0 10px 26px rgba(30,41,59,.10);
+}
+html,body{background:#eef2f7;color:var(--ink)}
+body{font-family:"Times New Roman",Times,serif}
+.toolbar{
+  position:sticky;top:0;z-index:30;width:1920px;max-width:100%;
+  margin:0 auto;padding:12px 175px;background:#fff;border-bottom:1px solid #cbd5e1;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;backdrop-filter:none;
+}
+.toolbar a,.toolbar button{
+  border:0;border-radius:4px;background:transparent;color:#334155;padding:4px 0;
+  font:700 13.7px "Times New Roman",serif;text-decoration:none;white-space:nowrap;
+}
+.toolbar a:hover{color:#4338ca;background:transparent}
+.toolbar button{padding:7px 12px;background:#1e1b4b;color:#fff}
+.toolbar button:hover{background:#312e81}
+.canvas-wrap{width:100%;overflow-x:auto;overflow-y:visible;padding:0 0 30px;background:#eef2f7}
+.map-page{
+  position:relative;width:1920px!important;max-width:none;min-height:0;height:auto;
+  margin:0 auto 28px;padding:24px 175px 48px!important;background:#fff;
+  box-shadow:0 8px 28px rgba(30,41,59,.09);overflow:visible;isolation:isolate;
+}
+.map-page:before{display:none}
+.map-page + .map-page{border-top:0;padding-top:24px!important}
+.page-intro{page:intro;width:1920px!important;height:675px;min-height:675px;display:grid;
+  grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);
+  grid-template-rows:82px minmax(0,1fr) 24px;
+  grid-template-areas:"head head head" "definition root goals" "footer footer footer";
+  gap:0 110px;padding:18px 175px 24px!important;overflow:hidden;
+}
+.page-intro .page-head{
+  grid-area:head;display:grid;grid-template-columns:1fr auto;
+  grid-template-areas:"kicker meta" "course meta";align-items:center;text-align:left;
+  max-width:none;margin:0;padding:0 0 10px;border:0;border-bottom:1px solid #cbd5e1;border-radius:0;background:transparent;
+}
+.page-intro .page-head .kicker{grid-area:kicker;font:700 17.9px "Times New Roman",serif;letter-spacing:0;color:#0f172a}
+.page-intro .page-head .course-ar{grid-area:course;font:700 18px/1.2 Amiri,serif;color:#1e3a5f;margin:2px 0 0}
+.page-intro .page-head h1,.page-intro .page-head .ar-title{display:none}
+.page-intro .page-meta{grid-area:meta;display:flex;align-items:center;justify-content:flex-end;gap:8px 12px;margin:0;color:#62748e}
+.page-intro .page-meta>span{padding:2px 10px;min-width:0;border:0;border-left:1px solid #cbd5e1;border-radius:0;background:transparent}
+.page-intro .page-meta .meta-en{font:13px/1.2 "Times New Roman",serif}
+.page-intro .page-meta .meta-ar{font:15px/1.25 Amiri,serif;color:#1e3a5f}
+.page-intro .page-meta .slide-tag{font:11px "Times New Roman",serif;color:#62748e}
+.page-intro .root-node{
+  grid-area:root;align-self:center;justify-self:center;position:relative;z-index:2;
+  width:220px;max-width:220px;margin:0;padding:18px 14px;border:0;border-radius:16px;
+  background:#1e1b4b;box-shadow:0 8px 18px rgba(30,27,75,.18);text-align:center;
+}
+.page-intro .root-node:before{content:"";position:absolute;z-index:-1;left:-110px;right:-110px;top:50%;height:3px;background:#94a3b8}
+.page-intro .root-node:after{display:none}
+.page-intro .root-node .en{font:700 20px/1.2 "Times New Roman",serif;color:#fff}
+.page-intro .root-node .ar{font:700 23.9px/1.25 Amiri,serif;color:#fff;direction:rtl;margin-top:4px}
+.page-intro .root-node .source{margin-top:6px;color:#e0e7ff}
+.page-intro .intro-grid{display:contents}
+.page-intro .intro-panel{
+  align-self:center;position:relative;min-height:350px;padding:22px 20px 18px;
+  border:2px solid #c7d2fe;border-radius:18px;background:#eff6ff;box-shadow:none;
+}
+.page-intro .intro-panel.definition{grid-area:definition;background:#eff6ff;border-color:#c7d2fe}
+.page-intro .intro-panel.goals{grid-area:goals;background:#fffbeb;border-color:#fde68a}
+.page-intro .intro-panel:before{display:none}
+.page-intro .intro-panel.definition:after,.page-intro .intro-panel.goals:after{
+  content:"";position:absolute;top:50%;width:110px;height:3px;background:#94a3b8;z-index:0
+}
+.page-intro .intro-panel.definition:after{right:-112px}
+.page-intro .intro-panel.goals:after{left:-112px}
+.page-intro .branch-heading{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  margin:0 0 12px;padding:0 0 10px;border:0;border-bottom:2px solid #4338ca;
+  border-radius:0;background:transparent;color:#1e3a8a;
+}
+.page-intro .branch-heading .en{font:700 18px/1.2 "Times New Roman",serif}
+.page-intro .branch-heading .ar{font:700 19px/1.25 Amiri,serif;direction:rtl}
+.page-intro .intro-panel.goals .branch-heading{color:#92400e;border-color:#d97706}
+.page-intro .topic-node{margin:0;padding:0;border:0}
+.page-intro .topic-node:before{display:none}
+.page-intro .topic-source{margin:0 0 6px}
+.page-intro .bilingual-list{gap:0}
+.page-intro .bilingual-line{
+  display:flex;flex-direction:column;gap:1px;padding:5px 2px 6px 16px;
+  border:0;border-bottom:1px solid rgba(148,163,184,.28);background:transparent!important;
+}
+.page-intro .bilingual-line:before{top:10px}
+.page-intro .bilingual-line:after{display:none}
+.page-intro .bilingual-line .en{font:15.3px/1.22 "Times New Roman",serif;color:#1e293b}
+.page-intro .bilingual-line .ar{font:16.5px/1.28 Amiri,serif;color:#1e3a5f;text-align:right}
+.page-intro .page-footer{grid-area:footer;margin:0;padding:5px 0 0;border:0;font:10px "Times New Roman",serif;color:#62748e}
+.page-intro .page-footer .ar{font:12px Amiri,serif}
+.page-head{text-align:center;position:relative;margin:0 auto 30px;max-width:none;padding:0 0 18px;
+  border:0;border-bottom:1px solid #cbd5e1;border-radius:0;background:transparent}
+.page-head:before,.page-head:after{display:none}
+.kicker{font:700 13.7px "Times New Roman",serif;letter-spacing:.2px;color:#62748e;text-transform:none}
+.course-ar{font:700 18px/1.25 Amiri,serif;color:#1e3a5f}
+.page-head h1{font:700 28px/1.12 "Times New Roman",serif;margin:10px 0 5px;color:#0f172a}
+.page-head .ar-title{font:700 24px/1.25 Amiri,serif;direction:rtl;color:#1e3a5f;margin:0 0 8px}
+.page-meta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-top:10px;color:#62748e}
+.page-meta>span{padding:4px 12px;min-width:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px}
+.page-meta .meta-en{font:13px/1.2 "Times New Roman",serif}
+.page-meta .meta-ar{font:15px/1.25 Amiri,serif;direction:rtl;color:#1e3a5f}
+.page-index{display:none}
+.root-node{
+  position:relative;width:max-content;max-width:100%;margin:0 auto 32px;padding:16px 28px;
+  border:0;border-radius:16px;background:#1e1b4b;box-shadow:0 8px 20px rgba(30,27,75,.16);text-align:center;
+}
+.root-node:after{display:none}
+.root-node .en{font:700 20px/1.2 "Times New Roman",serif;color:#fff}
+.root-node .ar{font:700 23.9px/1.25 Amiri,serif;color:#fff;direction:rtl;margin-top:4px}
+.root-node .source{margin-top:6px;color:#e0e7ff}
+.page-expert{page:expert;min-height:3180px;position:relative}
+.page-expert .page-head{margin-bottom:28px}
+.page-expert .root-node{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:6;
+  width:260px;max-width:260px;margin:0;padding:18px 16px;
+}
+.page-expert .root-overview{max-width:1500px;margin:24px auto 42px;padding:8px 0 18px;border:0;background:transparent}
+.page-expert .overview-title{gap:12px;margin-bottom:12px}
+.page-expert .overview-title .en{font:700 19px "Times New Roman",serif;color:#1e1b4b}
+.page-expert .overview-title .ar{font:700 19px Amiri,serif;color:#1e3a5f}
+.page-expert .overview-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 22px;padding-top:14px}
+.page-expert .overview-item{padding:10px 8px 8px;border-top:2px solid #a5b4fc;background:#eef2ff}
+.page-expert .overview-item .en{font:700 16px/1.2 "Times New Roman",serif;color:#312e81}
+.page-expert .overview-item .ar{font:700 17px/1.25 Amiri,serif;color:#1e3a5f}
+.page-expert .branch-grid{
+  max-width:1570px;grid-template-columns:588px 588px;justify-content:space-between;
+  column-gap:0;row-gap:95px;padding-top:48px;margin:0 auto;
+}
+.page-expert .branch-panel{
+  padding:20px 22px 24px;border:1px solid #cbd5e1;border-left:6px solid #4338ca;
+  border-radius:16px;background:#eef2ff;box-shadow:0 4px 14px rgba(30,41,59,.06);
+}
+.page-expert .branch-panel.expert-tone{background:#eef2ff;border-color:#c7d2fe;border-left-color:#4338ca}
+.page-expert .branch-panel.gold-tone{background:#fffbeb;border-color:#fde68a;border-left-color:#d97706}
+.page-expert .branch-panel.navy-tone{background:#eff6ff;border-color:#bae6fd;border-left-color:#0c4a6e}
+.page-expert .branch-panel:before{display:none}
+.page-expert .branch-panel:after{display:none}
+.page-expert .branch-title{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px;padding:0 0 10px;
+  border:0;border-bottom:2px solid #4338ca;background:transparent;color:#312e81}
+.page-expert .branch-title .en{font:700 20px/1.18 "Times New Roman",serif}
+.page-expert .branch-title .ar{font:700 21px/1.25 Amiri,serif;color:#1e3a5f}
+.page-expert .topic-node{margin:12px 0 0 4px;padding:0 0 0 14px;border-left:2px solid #a5b4fc}
+.page-expert .topic-node:before{width:9px;height:9px;top:8px;background:#4338ca;border-color:#eef2ff}
+.page-expert .topic-head{margin:0 0 7px}
+.page-expert .topic-head h3{font:700 16px/1.2 "Times New Roman",serif;color:#1e293b}
+.page-expert .topic-head .ar-title{font:700 17px/1.25 Amiri,serif;color:#1e3a5f}
+.page-expert .bilingual-line{display:flex;flex-direction:column;gap:1px;padding:4px 2px 5px 12px}
+.page-expert .bilingual-line:before{top:9px;width:6px;height:6px}
+.page-expert .bilingual-line:after{display:none}
+.page-expert .bilingual-line .en{font:15.3px/1.2 "Times New Roman",serif;color:#1e293b}
+.page-expert .bilingual-line .ar{font:16.5px/1.28 Amiri,serif;color:#1e3a5f;text-align:right}
+.page-expert .bilingual-line.label-line{margin:7px 0 3px;padding:6px 2px 6px 12px;border-bottom:1px solid #cbd5e1}
+.page-expert .bilingual-line.label-line .en,.page-expert .bilingual-line.label-line .ar{color:#312e81}
+.page-expert .table-wrap{margin:8px 0 12px;padding-left:10px;border-left:3px solid #a5b4fc}
+.page-expert .map-table th{background:#e0e7ff;color:#312e81}
+.page-expert .map-table td{background:rgba(255,255,255,.62)}
+.page-user{page:user;min-height:3856px;position:relative}
+.page-user .page-head{margin-bottom:28px}
+.page-user .root-node{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:6;
+  width:270px;max-width:270px;margin:0;padding:18px 16px;
+}
+.page-user .root-overview{max-width:1500px;margin:24px auto 42px;padding:8px 0 18px}
+.page-user .overview-title .en{font:700 19px "Times New Roman",serif;color:#1e1b4b}
+.page-user .overview-title .ar{font:700 19px Amiri,serif;color:#1e3a5f}
+.page-user .overview-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;padding-top:14px}
+.page-user .overview-item{padding:9px 8px;background:#eff6ff;border-top:2px solid #0c4a6e}
+.page-user .overview-item .en{font:700 16px/1.2 "Times New Roman",serif;color:#0c4a6e}
+.page-user .overview-item .ar{font:700 17px/1.25 Amiri,serif;color:#1e3a5f}
+.page-user .user-columns{
+  display:grid;grid-template-columns:588px 588px;justify-content:space-between;
+  gap:0;max-width:1570px;margin:0 auto;padding-top:42px;position:relative;
+}
+.page-user .user-columns:before{content:"";position:absolute;top:0;left:50%;height:30px;width:3px;background:#4338ca;transform:translateX(-50%)}
+.page-user .user-columns:after{content:"";position:absolute;top:28px;left:18%;right:18%;height:3px;background:#a5b4fc}
+.page-user .user-column{display:flex;flex-direction:column;gap:34px;min-width:0;position:relative}
+.page-user .branch-panel{
+  padding:18px 20px 22px;border:1px solid #fecaca;border-left:6px solid #92400e;
+  border-radius:16px;background:#fef2f2;box-shadow:0 4px 14px rgba(30,41,59,.05);
+}
+.page-user .branch-panel.user-tone{background:#fef2f2;border-color:#fecaca;border-left-color:#92400e}
+.page-user .branch-panel.expert-tone{background:#eff6ff;border-color:#bae6fd;border-left-color:#0c4a6e}
+.page-user .branch-panel.gold-tone{background:#fffbeb;border-color:#fde68a;border-left-color:#d97706}
+.page-user .branch-panel.navy-tone{background:#eef2ff;border-color:#c7d2fe;border-left-color:#4338ca}
+.page-user .branch-panel:before,.page-user .branch-panel:after{display:none}
+.page-user .branch-title{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;padding:0 0 9px;
+  border:0;border-bottom:2px solid #92400e;background:transparent;color:#92400e}
+.page-user .branch-title .en{font:700 19px/1.18 "Times New Roman",serif}
+.page-user .branch-title .ar{font:700 20px/1.25 Amiri,serif;color:#1e3a5f}
+.page-user .topic-node{margin:11px 0 0 3px;padding:0 0 0 13px;border-left:2px solid #fca5a5}
+.page-user .topic-node:before{top:8px;width:8px;height:8px;background:#92400e;border-color:#fef2f2}
+.page-user .topic-head{margin:0 0 6px}
+.page-user .topic-head h3{font:700 15.5px/1.2 "Times New Roman",serif;color:#1e293b}
+.page-user .topic-head .ar-title{font:700 16.5px/1.25 Amiri,serif;color:#1e3a5f}
+.page-user .bilingual-line{display:flex;flex-direction:column;gap:1px;padding:3px 2px 4px 11px}
+.page-user .bilingual-line:before{top:8px;width:6px;height:6px}
+.page-user .bilingual-line:after{display:none}
+.page-user .bilingual-line .en{font:14px/1.18 "Times New Roman",serif;color:#1e293b}
+.page-user .bilingual-line .ar{font:15.5px/1.24 Amiri,serif;color:#1e3a5f;text-align:right}
+.page-user .bilingual-line.label-line{margin:6px 0 2px;padding:5px 2px 5px 11px;border-bottom:1px solid #fecaca}
+.page-user .table-wrap{margin:7px 0 10px;padding-left:8px;border-left:2px solid #fca5a5}
+.page-user .map-table th,.page-user .map-table td{padding:6px 7px}
+.page-user .map-table th{font:700 14px "Times New Roman",serif;background:#fee2e2;color:#7c2d12}
+.page-user .cell-en{font:14px/1.18 "Times New Roman",serif}
+.page-user .cell-ar{font:15px/1.22 Amiri,serif;color:#1e3a5f}
+.page-extras{page:extras;min-height:2288px}
+.page-extras .page-head{margin-bottom:22px}
+.page-extras .root-node{margin:0 auto 24px;width:280px}
+.page-extras .extras-grid{
+  max-width:1570px;grid-template-columns:588px 588px;justify-content:space-between;
+  column-gap:0;row-gap:28px;padding-top:30px;margin:0 auto;
+}
+.page-extras .branch-panel{
+  min-height:0;padding:16px 19px 18px;border:1px solid #cbd5e1;border-left:6px solid #4338ca;
+  border-radius:15px;background:#eef2ff;box-shadow:0 4px 12px rgba(30,41,59,.05);
+}
+.page-extras .branch-panel.user-tone{background:#fef2f2;border-color:#fecaca;border-left-color:#92400e}
+.page-extras .branch-panel.expert-tone{background:#eef2ff;border-color:#c7d2fe;border-left-color:#4338ca}
+.page-extras .branch-panel.gold-tone{background:#fffbeb;border-color:#fde68a;border-left-color:#d97706}
+.page-extras .branch-panel.navy-tone{background:#eff6ff;border-color:#bae6fd;border-left-color:#0c4a6e}
+.page-extras .branch-panel:before,.page-extras .branch-panel:after{display:none}
+.page-extras .branch-title{margin:0 0 10px;padding:0 0 8px;border-bottom:2px solid #4338ca}
+.page-extras .branch-title .en{font:700 18px/1.18 "Times New Roman",serif}
+.page-extras .branch-title .ar{font:700 19px/1.25 Amiri,serif;color:#1e3a5f}
+.page-extras .topic-node{margin:9px 0 0 3px;padding:0 0 0 12px}
+.page-extras .topic-node:before{top:8px;width:8px;height:8px}
+.page-extras .bilingual-line{display:flex;flex-direction:column;gap:1px;padding:3px 2px 4px 10px}
+.page-extras .bilingual-line:before{top:8px;width:6px;height:6px}
+.page-extras .bilingual-line:after{display:none}
+.page-extras .bilingual-line .en{font:14.5px/1.18 "Times New Roman",serif;color:#1e293b}
+.page-extras .bilingual-line .ar{font:15.5px/1.23 Amiri,serif;color:#1e3a5f;text-align:right}
+.page-extras .table-wrap{margin:7px 0 9px;padding-left:8px}
+.page-extras .map-table th{background:#fef3c7;color:#78350f}
+.page-extras .summary-zone{
+  max-width:1570px;margin:46px auto 0;padding:22px 0 12px;border:0;border-top:2px solid #cbd5e1;
+  border-radius:0;background:transparent;position:relative;
+}
+.page-extras .summary-zone:before{display:none}
+.page-extras .summary-root{margin:0 auto 22px;padding:13px 26px;border-radius:14px;background:#1e1b4b}
+.page-extras .summary-root .en{font:700 20px/1.2 "Times New Roman",serif}
+.page-extras .summary-root .ar{font:700 20px/1.25 Amiri,serif;color:#fff}
+.page-extras .summary-grid{grid-template-columns:1fr 1fr;gap:20px 28px;padding-top:18px}
+.page-extras .summary-grid:before{background:#94a3b8}
+.page-extras .summary-branch{
+  padding:14px 17px 16px;border:1px solid #cbd5e1;border-left:6px solid #4338ca;
+  border-radius:14px;background:#eef2ff;
+}
+.page-extras .summary-branch.expert{border-left-color:#4338ca;background:#eef2ff}
+.page-extras .summary-branch.user{border-left-color:#92400e;background:#fef2f2}
+.page-extras .summary-branch.choice{grid-column:1/-1;border-left-color:#d97706;background:#fffbeb}
+.page-extras .summary-branch:before{display:none}
+.page-extras .summary-branch h3{font:700 17px/1.2 "Times New Roman",serif;color:#1e1b4b}
+.page-extras .summary-branch .ar-heading{font:700 18px/1.25 Amiri,serif;color:#1e3a5f;margin-bottom:8px}
+.page-extras .summary-subtitle{font:700 13px "Times New Roman",serif;color:#62748e;margin:8px 0 5px}
+.page-extras .summary-subtitle .ar{font:700 15px Amiri,serif;color:#1e3a5f}
+.page-extras .summary-pills{gap:7px 12px;margin:5px 0 2px}
+.page-extras .summary-pill{min-width:0;padding:6px 9px;border:0;border-bottom:1px solid #cbd5e1;background:rgba(255,255,255,.65)}
+.page-extras .summary-pill .en{font:700 14px/1.18 "Times New Roman",serif;color:#312e81}
+.page-extras .summary-pill .ar{font:700 15px/1.22 Amiri,serif;color:#1e3a5f}
+.page-extras .summary-columns{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:8px}
+.page-extras .summary-mini{padding:9px 10px;border:1px solid #e2e8f0;border-top:3px solid #4338ca;border-radius:8px;background:rgba(255,255,255,.72)}
+.page-extras .summary-mini .en{font:700 14px/1.18 "Times New Roman",serif;color:#1e293b}
+.page-extras .summary-mini .ar{font:700 15px/1.22 Amiri,serif;color:#1e3a5f}
+.page-extras .summary-mini p{font:12.5px/1.2 "Times New Roman",serif;color:#334155}
+.page-extras .summary-mini p.ar{font:14px/1.22 Amiri,serif;color:#1e3a5f}
+.page-extras .page-footer{margin-top:18px}
+.page-footer{margin:26px auto 0;padding-top:12px;border-top:1px solid #cbd5e1;color:#62748e;font:11px "Times New Roman",serif;letter-spacing:.5px}
+.page-footer .ar{font:14px Amiri,serif;color:#1e3a5f}
+@page intro{size:1920px 675px;margin:0}
+@page expert{size:1920px 3180px;margin:0}
+@page user{size:1920px 3856px;margin:0}
+@page extras{size:1920px 2288px;margin:0}
+@media(max-width:1000px){
+  .toolbar{width:100%;padding:10px 14px;overflow-x:auto;justify-content:flex-start}
+}
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important;width:1920px!important}
+  .toolbar{display:none!important}
+  .canvas-wrap{width:1920px!important;overflow:visible!important;padding:0!important;margin:0!important;background:#fff!important}
+  .map-page{width:1920px!important;margin:0!important;padding:24px 175px 48px!important;box-shadow:none!important;overflow:visible!important;break-after:page!important;page-break-after:always!important}
+  .page-intro{height:675px!important;min-height:675px!important;padding:18px 175px 24px!important}
+  .page-expert{min-height:3180px!important}
+  .page-user{min-height:3856px!important}
+  .page-extras{min-height:2288px!important}
+  .map-page:last-child{break-after:auto!important;page-break-after:auto!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+
 </style>
 </head>
 <body>
@@ -204,41 +495,6 @@ body{margin:0;color:var(--ink);font-family:"Times New Roman",Times,serif;backgro
       <section class="intro-panel definition" id="definition"></section>
       <section class="intro-panel goals" id="goals"></section>
     </div>
-    <section class="summary-zone" id="summary-tree">
-      <div class="summary-root"><div class="en">Summary Tree — Evaluation Techniques</div><div class="ar">الملخص الشجري — تقنيات التقييم</div><div class="source"><span class="slide-tag">L8 · Slide 26</span></div></div>
-      <div class="summary-grid">
-        <section class="summary-branch expert">
-          <h3>Evaluation through expert analysis</h3><div class="ar-heading">التقييم من خلال تحليل الخبراء</div>
-          <div class="summary-subtitle">Evaluating Designs <span class="ar">تقييم التصاميم</span></div>
-          <div class="summary-pills">
-            <div class="summary-pill"><span class="en">Cognitive Walkthrough</span><span class="ar">الاستعراض المعرفي</span></div>
-            <div class="summary-pill"><span class="en">Heuristic Evaluation</span><span class="ar">التقييم الاستدلالي</span></div>
-            <div class="summary-pill"><span class="en">Model-based Evaluation</span><span class="ar">التقييم القائم على النماذج</span></div>
-            <div class="summary-pill"><span class="en">Review-based Evaluation</span><span class="ar">التقييم القائم على المراجعة</span></div>
-          </div>
-        </section>
-        <section class="summary-branch user">
-          <h3>Evaluation through User Participation</h3><div class="ar-heading">التقييم من خلال مشاركة المستخدم</div>
-          <div class="summary-subtitle">Evaluating Implementations <span class="ar">تقييم التنفيذ</span></div>
-          <div class="summary-columns">
-            <div class="summary-mini"><div class="en">Experimental evaluation</div><div class="ar">التقييم التجريبي</div></div>
-            <div class="summary-mini"><div class="en">Observational Methods</div><div class="ar">طرق الملاحظة</div><p>Think aloud · Cooperative evaluation · Protocol analysis · Automated analysis · Post-task walkthroughs</p><p class="ar">التفكير بصوت مرتفع · تحليل البروتوكول · التحليل الآلي · التقييم التعاوني · المراجعة بعد المهمة</p></div>
-            <div class="summary-mini"><div class="en">Query Techniques</div><div class="ar">تقنيات الاستقصاء</div><p>Interviews · Questionnaires</p><p class="ar">المقابلات · الاستبيانات</p></div>
-            <div class="summary-mini"><div class="en">Physiological methods</div><div class="ar">الطرق الفسيولوجية</div><p>Eye tracking · Physiological measurement</p><p class="ar">تتبع العين · القياسات الفسيولوجية</p></div>
-          </div>
-        </section>
-        <section class="summary-branch choice">
-          <h3>Choosing an Evaluation Method</h3><div class="ar-heading">اختيار طريقة التقييم</div>
-          <div class="summary-columns">
-            <div class="summary-mini"><div class="en">Style of evaluation</div><div class="ar">أسلوب التقييم</div><p>Laboratory vs. field</p><p class="ar">المختبر مقابل الميدان</p></div>
-            <div class="summary-mini"><div class="en">How objective · Type of measures</div><div class="ar">مدى الموضوعية · نوع المقاييس</div><p>Subjective vs. objective · Qualitative vs. quantitative</p><p class="ar">ذاتي مقابل موضوعي · نوعي مقابل كمي</p></div>
-            <div class="summary-mini"><div class="en">Level of information · Level of interference</div><div class="ar">مستوى المعلومات · مستوى التدخل</div><p>High level vs. low level · Obtrusive vs. unobtrusive</p><p class="ar">مستوى عالٍ مقابل منخفض · تدخلي مقابل غير تدخلي</p></div>
-            <div class="summary-mini"><div class="en">Resources available</div><div class="ar">الموارد المتاحة</div><p>Time, subjects, equipment, expertise</p><p class="ar">الوقت، المشاركون، المعدات، الخبرة</p></div>
-            <div class="summary-mini"><div class="en">When in the process</div><div class="ar">متى خلال العملية</div><p>Design vs. implementation</p><p class="ar">التصميم مقابل التنفيذ</p></div>
-          </div>
-        </section>
-      </div>
-    </section>
     <footer class="page-footer">SHAQRA UNIVERSITY · CIS 3303 · LECTURES #7 &amp; #8 <div class="ar">جامعة شقراء · تقنيات التقييم · المحاضرتان السابعة والثامنة</div></footer>
   </section>
 
@@ -284,36 +540,32 @@ body{margin:0;color:var(--ink);font-family:"Times New Roman",Times,serif;backgro
     <div class="root-node"><div class="en">Evaluating through User Participation</div><div class="ar">التقييم من خلال مشاركة المستخدم</div><div class="source"><span class="slide-tag">L7 · Slide 16</span></div></div>
     <div class="root-overview" id="user-overview"></div>
     <div class="user-columns">
-      <div class="user-column">
+      <div class="user-column user-column-left">
         <section class="branch-panel user-tone" id="context-branch">
           <div class="branch-title"><span class="en">Where? · Evaluating Implementations</span><span class="ar">أين؟ · تقييم التنفيذ</span></div>
           <div id="context-content"></div>
         </section>
-        <section class="branch-panel user-tone" id="query-branch">
-          <div class="branch-title"><span class="en">Query Techniques</span><span class="ar">تقنيات الاستقصاء</span></div>
-          <div id="query-content"></div>
-        </section>
-      </div>
-      <div class="user-column">
         <section class="branch-panel user-tone" id="experimental-branch">
           <div class="branch-title"><span class="en">Experimental Evaluation</span><span class="ar">التقييم التجريبي</span></div>
           <div id="experimental-content"></div>
         </section>
-        <section class="branch-panel gold-tone" id="physio-branch">
-          <div class="branch-title"><span class="en">Physiological Methods</span><span class="ar">الأساليب الفسيولوجية</span></div>
-          <div id="physio-content"></div>
-        </section>
-      </div>
-      <div class="user-column">
         <section class="branch-panel user-tone" id="groups-branch">
           <div class="branch-title"><span class="en">Experimental Studies on Groups</span><span class="ar">الدراسات التجريبية على المجموعات</span></div>
           <div id="groups-content"></div>
         </section>
       </div>
-      <div class="user-column">
+      <div class="user-column user-column-right">
         <section class="branch-panel user-tone" id="observational-branch">
           <div class="branch-title"><span class="en">Observational Methods</span><span class="ar">أساليب الملاحظة</span></div>
           <div id="observational-content"></div>
+        </section>
+        <section class="branch-panel user-tone" id="query-branch">
+          <div class="branch-title"><span class="en">Query Techniques</span><span class="ar">تقنيات الاستقصاء</span></div>
+          <div id="query-content"></div>
+        </section>
+        <section class="branch-panel gold-tone" id="physio-branch">
+          <div class="branch-title"><span class="en">Physiological Methods</span><span class="ar">الأساليب الفسيولوجية</span></div>
+          <div id="physio-content"></div>
         </section>
       </div>
     </div>
@@ -347,6 +599,41 @@ body{margin:0;color:var(--ink);font-family:"Times New Roman",Times,serif;backgro
         <div id="lab-content"></div>
       </section>
     </div>
+    <section class="summary-zone" id="summary-tree">
+      <div class="summary-root"><div class="en">Summary Tree — Evaluation Techniques</div><div class="ar">الملخص الشجري — تقنيات التقييم</div><div class="source"><span class="slide-tag">L8 · Slide 26</span></div></div>
+      <div class="summary-grid">
+        <section class="summary-branch expert">
+          <h3>Evaluation through expert analysis</h3><div class="ar-heading">التقييم من خلال تحليل الخبراء</div>
+          <div class="summary-subtitle">Evaluating Designs <span class="ar">تقييم التصاميم</span></div>
+          <div class="summary-pills">
+            <div class="summary-pill"><span class="en">Cognitive Walkthrough</span><span class="ar">الاستعراض المعرفي</span></div>
+            <div class="summary-pill"><span class="en">Heuristic Evaluation</span><span class="ar">التقييم الاستدلالي</span></div>
+            <div class="summary-pill"><span class="en">Model-based Evaluation</span><span class="ar">التقييم القائم على النماذج</span></div>
+            <div class="summary-pill"><span class="en">Review-based Evaluation</span><span class="ar">التقييم القائم على المراجعة</span></div>
+          </div>
+        </section>
+        <section class="summary-branch user">
+          <h3>Evaluation through User Participation</h3><div class="ar-heading">التقييم من خلال مشاركة المستخدم</div>
+          <div class="summary-subtitle">Evaluating Implementations <span class="ar">تقييم التنفيذ</span></div>
+          <div class="summary-columns">
+            <div class="summary-mini"><div class="en">Experimental evaluation</div><div class="ar">التقييم التجريبي</div></div>
+            <div class="summary-mini"><div class="en">Observational Methods</div><div class="ar">طرق الملاحظة</div><p>Think aloud · Cooperative evaluation · Protocol analysis · Automated analysis · Post-task walkthroughs</p><p class="ar">التفكير بصوت مرتفع · تحليل البروتوكول · التحليل الآلي · التقييم التعاوني · المراجعة بعد المهمة</p></div>
+            <div class="summary-mini"><div class="en">Query Techniques</div><div class="ar">تقنيات الاستقصاء</div><p>Interviews · Questionnaires</p><p class="ar">المقابلات · الاستبيانات</p></div>
+            <div class="summary-mini"><div class="en">Physiological methods</div><div class="ar">الطرق الفسيولوجية</div><p>Eye tracking · Physiological measurement</p><p class="ar">تتبع العين · القياسات الفسيولوجية</p></div>
+          </div>
+        </section>
+        <section class="summary-branch choice">
+          <h3>Choosing an Evaluation Method</h3><div class="ar-heading">اختيار طريقة التقييم</div>
+          <div class="summary-columns">
+            <div class="summary-mini"><div class="en">Style of evaluation</div><div class="ar">أسلوب التقييم</div><p>Laboratory vs. field</p><p class="ar">المختبر مقابل الميدان</p></div>
+            <div class="summary-mini"><div class="en">How objective · Type of measures</div><div class="ar">مدى الموضوعية · نوع المقاييس</div><p>Subjective vs. objective · Qualitative vs. quantitative</p><p class="ar">ذاتي مقابل موضوعي · نوعي مقابل كمي</p></div>
+            <div class="summary-mini"><div class="en">Level of information · Level of interference</div><div class="ar">مستوى المعلومات · مستوى التدخل</div><p>High level vs. low level · Obtrusive vs. unobtrusive</p><p class="ar">مستوى عالٍ مقابل منخفض · تدخلي مقابل غير تدخلي</p></div>
+            <div class="summary-mini"><div class="en">Resources available</div><div class="ar">الموارد المتاحة</div><p>Time, subjects, equipment, expertise</p><p class="ar">الوقت، المشاركون، المعدات، الخبرة</p></div>
+            <div class="summary-mini"><div class="en">When in the process</div><div class="ar">متى خلال العملية</div><p>Design vs. implementation</p><p class="ar">التصميم مقابل التنفيذ</p></div>
+          </div>
+        </section>
+      </div>
+    </section>
     <footer class="page-footer">INDEPENDENT SHORT MAPS · ETHICS · USABILITY · METHOD CHOICE · FIGMA LAB <div class="ar">خرائط مستقلة قصيرة · الأخلاقيات · قابلية الاستخدام · اختيار الطريقة · نشاط Figma</div></footer>
   </section>
 </div>
